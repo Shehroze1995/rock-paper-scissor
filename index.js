@@ -58,3 +58,33 @@ function checkWinner() {
     );
   }
 }
+
+// function to play a round.
+
+function playRound(humanChoice, computerChoice) {
+  roundsCompleted += 1;
+  if (
+    (humanChoice == "Rock" && computerChoice == "Paper") ||
+    (humanChoice == "Scissor" && computerChoice == "Rock") ||
+    (humanChoice == "Paper" && computerChoice == "Scissor")
+  ) {
+    computerScore += 1;
+    console.log(
+      `Ding!! Round ${roundsCompleted} done. Computer wins this round as ${computerChoice} beats ${humanChoice}.`,
+    );
+  } else if (
+    (humanChoice == "Scissor" && computerChoice == "Paper") ||
+    (humanChoice == "Paper" && computerChoice == "Rock") ||
+    (humanChoice == "Rock" && computerChoice == "Scissor")
+  ) {
+    humanScore += 1;
+    console.log(
+      `Ding!! Round ${roundsCompleted} done. Human wins this round as ${humanChoice} beats ${computerChoice}.`,
+    );
+  } else {
+    tieScore += 1;
+    console.log(
+      `Ding!! Round ${roundsCompleted} done. It's a Tie. No one wins as both have chosen ${humanChoice}`,
+    );
+  }
+}
