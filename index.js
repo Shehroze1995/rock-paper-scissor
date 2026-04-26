@@ -2,7 +2,7 @@ console.log(
   `Welcome to Rock Paper Scissor Console Game - created By Shehroze Dev.`,
 );
 
-// creating global variables to keep track of score and winner
+// creating global variables to keep track of score, rounds played and winner.
 
 let computerScore = 0;
 let humanScore = 0;
@@ -41,4 +41,20 @@ function getComputerChoice() {
   }
   console.log(`Computer has chosen ${choice}`);
   return choice;
+}
+
+// function to check winner.
+
+function checkWinner() {
+  if (computerScore > humanScore) {
+    winner = "Computer";
+    console.log(
+      `Ding!! ${roundsCompleted} rounds completed. Tie rounds ${tieScore}. Human scored ${humanScore}. Computer scored ${computerScore}. ${winner} wins. Human lost.`,
+    );
+  } else {
+    winner = "Human";
+    console.log(
+      `Ding!! ${roundsCompleted} rounds completed. Tie rounds ${tieScore}. Human scored ${humanScore}. Computer scored ${computerScore}. ${winner} wins. Computer lost.`,
+    );
+  }
 }
