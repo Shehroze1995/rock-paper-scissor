@@ -2,8 +2,24 @@ console.log(
   `Welcome to Rock Paper Scissor Console Game - created By Shehroze Dev.`,
 );
 
+// creating global variables to keep track of score and winner
+
 let computerScore = 0;
 let humanScore = 0;
 let tieScore = 0;
 let roundsCompleted = 0;
 let winner = null;
+
+//function to get human choice
+
+function getHumanChoice() {
+  let choice = prompt("Please choose Rock, Paper, or Scissor", "");
+  if (!choice) {
+    choice = "Rock";
+  } else {
+    choice = choice[0].toUpperCase().concat(choice.substring(1).toLowerCase());
+  }
+  console.log(`Human has chosen ${choice}`);
+
+  return choice;
+}
