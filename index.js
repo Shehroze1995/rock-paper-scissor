@@ -88,3 +88,18 @@ function playRound(humanChoice, computerChoice) {
     );
   }
 }
+
+// function to play 5 rounds
+
+function playGame() {
+  if (humanScore == 5 || computerScore == 5 || roundsCompleted == 5) {
+    checkWinner();
+  } else {
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+    playRound(humanSelection, computerSelection);
+    playGame();
+  }
+}
+
+playGame();
