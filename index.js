@@ -10,7 +10,7 @@ let tieScore = 0;
 let roundsCompleted = 0;
 let winner = null;
 
-//function to get human choice
+// function to get human choice
 
 function getHumanChoice() {
   let choice = prompt("Please choose Rock, Paper, or Scissor", "");
@@ -21,5 +21,24 @@ function getHumanChoice() {
   }
   console.log(`Human has chosen ${choice}`);
 
+  return choice;
+}
+
+// function to get computer choice
+
+function getComputerChoice() {
+  let choice = null;
+  const randonNmb = Math.floor(Math.random() * 3);
+  switch (randonNmb) {
+    case 0:
+      choice = "Rock";
+      break;
+    case 1:
+      choice = "Paper";
+      break;
+    default:
+      choice = "Scissor";
+  }
+  console.log(`Computer has chosen ${choice}`);
   return choice;
 }
